@@ -2,6 +2,10 @@ services:
   opentoolbox:
     build: .
     env_file: .env
+    environment:
+      # Bind inside the container; host port remains loopback-only below.
+      HOST: 0.0.0.0
+      PORT: 8000
     ports:
       - "127.0.0.1:8000:8000"
     restart: unless-stopped
